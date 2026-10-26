@@ -2,14 +2,11 @@ body {
   background: #131b21;
 }
 
-.container {
-  width: 50%;
-  margin: 0 auto;
-}
-
-svg#flower-frame {
-  height: 90vh;
+#flower-frame {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
 }
 
 #Footer_group_1_,
@@ -25,4 +22,11 @@ g[id^=BudGroup] g[id^=BudGroup] g[id^=Bud],
 [id^=Dots],
 [id^=Flourish] {
   visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poem,
+  .poem * {
+    transition: none !important;
+  }
 }
