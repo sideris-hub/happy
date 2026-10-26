@@ -119,7 +119,6 @@ export default function App() {
           width: `max(200px, ${FRAME} * 0.5)`,
           maxHeight: '90dvh',
           overflowY: 'auto',
-          scrollbarWidth: 'none',
         }}
       >
         {stanzas.map((stanza, i) => (
