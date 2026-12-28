@@ -35,7 +35,7 @@ h1 span { display: block; width: fit-content; white-space: pre; }
 .message { white-space: pre-wrap; }
 .quiet { width: fit-content; color: var(--soft); font-size: 0.8125rem; padding-block: 0.6rem; }
 .quiet:hover { color: var(--ink); }
-.card > .quiet { margin-top: auto; }
+footer { display: flex; flex-wrap: wrap; gap: 0 1.5rem; width: fit-content; margin-top: auto; }
 
 fieldset { display: flex; width: fit-content; padding: 0; border: 0; }
 fieldset label { cursor: pointer; }
@@ -64,7 +64,7 @@ button:hover { background: var(--paper); color: var(--ink); }
 @media (min-width: 760px) {
   .art { position: fixed; }
   .card { justify-content: flex-end; padding: 3rem; }
-  .card > .quiet { margin-top: 0; }
+  footer { margin-top: 0; }
   h1 { font-size: clamp(5rem, 9vw, 9rem); }
   .letter { width: 32vw; min-width: 21rem; }
 }

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Headline } from './App.tsx';
+import { Footer, Headline } from './App.tsx';
 import { Art } from './art/Art.tsx';
 import { encodeCard, KINDS, limit, LIMITS, type Card, type CardKind, type Field } from './card.ts';
 
@@ -66,6 +66,7 @@ export function Editor() {
           </div>}
         </div>
       </form>
+      <Footer />
     </main>
   </>;
 }

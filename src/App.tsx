@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Art } from './art/Art.tsx';
 import { decodeCard, type Card, type CardKind } from './card.ts';
 import { Editor } from './Editor.tsx';
@@ -11,6 +11,14 @@ export const HEADLINE: Record<CardKind, [string, string]> = {
 
 export function Headline({ kind }: { kind: CardKind }) {
   return <h1>{HEADLINE[kind].map((line) => <span key={line} data-hole>{line} </span>)}</h1>;
+}
+
+export function Footer({ children }: { children?: ReactNode }) {
+  return <footer data-hole>
+    {children}
+    <a className="quiet" href="https://github.com/sideris-hub">GitHub</a>
+    <a className="quiet" href="https://t.me/siderisSA">Telegram</a>
+  </footer>;
 }
 
 export function App() {
@@ -36,7 +44,7 @@ function Received({ card }: { card: Card }) {
         {card.message && <p className="message"><span data-hole>{card.message}</span></p>}
         {card.from && <p><span data-hole>— {card.from}</span></p>}
       </div>
-      <a className="quiet" href="#" data-hole>Make your own card</a>
+      <Footer><a className="quiet" href="#">Make your own card</a></Footer>
     </main>
   </>;
 }
@@ -47,7 +55,7 @@ function Broken() {
     <main className="card">
       <h1><span data-hole>lost </span><span data-hole>card </span></h1>
       <div className="letter"><p><span data-hole>This link is incomplete. Ask for it again, and copy the whole thing.</span></p></div>
-      <a className="quiet" href="#" data-hole>Make your own card</a>
+      <Footer><a className="quiet" href="#">Make your own card</a></Footer>
     </main>
   </>;
 }
