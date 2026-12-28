@@ -1,5 +1,7 @@
 # happy
 
+> **Developer:** Sofa Sideris · [GitHub](https://github.com/sideris-hub) · [Telegram: @siderisSA](https://t.me/siderisSA) · [More projects](https://sideris-hub.github.io/)
+
 [![The word happy next to large hearts made of ASCII characters](public/cover.png)](https://sideris-hub.github.io/happy/)
 
 **[Make a card →](https://sideris-hub.github.io/happy/)**
