@@ -18,6 +18,7 @@ export function Footer({ children }: { children?: ReactNode }) {
     {children}
     <a className="quiet" href="https://github.com/sideris-hub">GitHub</a>
     <a className="quiet" href="https://t.me/siderisSA">Telegram</a>
+    <a className="quiet" href="https://sideris-hub.github.io/">More projects</a>
   </footer>;
 }
 
