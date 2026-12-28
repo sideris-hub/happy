@@ -35,3 +35,7 @@ src/style.css        all styles
 The scenes come from `ascii-magic-art`. The renderer keeps only their brightness, draws it again with its own characters in one tone, and leaves gaps around every element marked `data-hole`, so the picture never runs under the text.
 
 The text in a link is encoded, not encrypted: anyone who has the link can read the card.
+
+## Third-party licenses
+
+The artwork, React and the font have their own licenses: [licenses.txt](public/licenses.txt).
