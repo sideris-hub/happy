@@ -1,6 +1,6 @@
-# HAPPY
+# happy
 
-A one-screen site for making small animated greeting cards. Each format has a fixed ASCII artwork and motion; only the personal text changes. The form opens in a modal, and a generated link works for 24 hours before its stored card data is purged.
+Greeting cards made of moving ASCII characters. Pick an occasion, write a few words, copy the link. The text lives in the link itself, so there is no server and nothing is stored.
 
 ## Run locally
 
@@ -8,32 +8,24 @@ Requires Node.js 22.18+ and pnpm 9.
 
 ```sh
 pnpm install
-pnpm dev          # Vite plus local card API
+pnpm dev
 pnpm typecheck
 pnpm test
-pnpm build
-pnpm start        # serve dist/ and the card API on port 4173
+pnpm build      # static site in dist/, works on any static host
 ```
 
-The dev API and production server keep card records under `.data/cards/`; files are private to the server, named with random tokens, and removed at expiry. Set `HAPPY_DATA_DIR` to place that store elsewhere. Production needs a Node host with writable storage; static-only hosting cannot enforce expiry or purge card data.
-
-## Stack
-
-- React 18 + TypeScript, Vite 6
-- Fixed ASCII artwork per card format from ASCII Magic
-- Node HTTP API with 24-hour expiry and periodic cleanup; no added server dependency
-- Search title, description, Open Graph metadata, and `robots.txt`
-
-## Project structure
+## How it works
 
 ```
-index.html                      one-screen landing metadata
-src/app/App.tsx                 landing, modal, and expiring card view
-src/app/AsciiPiece.tsx          ASCII Magic artwork player
-src/lib/cardApi.ts              browser API calls
-server/cardStore.mjs            validated, expiring card store
-server.mjs                      production static and API server
-src/styles/card.css             one-screen terminal design and motion
-public/robots.txt               crawl policy
-.github/workflows/ci.yml        typecheck, tests, and build
+src/App.tsx          chooses between the editor and a received card
+src/Editor.tsx       the card with editable text, and the link
+src/card.ts          card ⇄ link (#1b.<base64url JSON>), limits
+src/art/scenes.ts    which artwork each occasion uses, and how it is framed
+src/art/render.ts    artwork brightness → a full-screen grid of characters
+src/art/Art.tsx      canvas, animation loop, reduced motion
+src/style.css        all styles
 ```
+
+The scenes come from `ascii-magic-art`. The renderer keeps only their brightness, draws it again with its own characters in one tone, and leaves gaps around every element marked `data-hole`, so the picture never runs under the text.
+
+The text in a link is encoded, not encrypted: anyone who has the link can read the card.

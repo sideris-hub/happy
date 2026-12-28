@@ -2,7 +2,7 @@
 
 ## ASCII Magic (`ascii-magic-art`)
 
-Happy bundles the `new-year-countdown`, `birthday-cake`, and `valentine-hearts` card pieces, an adapted `terminal-session` piece for the landing page, and the player runtime from `ascii-magic-art` 1.1.0. The project is licensed under the MIT License. Copyright (c) 2026 ASCII Magic (ascii-magic.com).
+happy bundles the `new-year-countdown`, `birthday-cake` and `valentine-hearts` pieces from `ascii-magic-art` 1.1.0. The project is licensed under the MIT License. Copyright (c) 2026 ASCII Magic (ascii-magic.com).
 
 The package's two photo-derived pieces, `ocean-sunset` and `starry-ridge`, are not used.
 
@@ -13,3 +13,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Martian Mono (`@fontsource-variable/martian-mono`)
+
+The font files are licensed under the SIL Open Font License 1.1. The full text is in the package's `LICENSE` file and at https://openfontlicense.org.

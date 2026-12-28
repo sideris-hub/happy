@@ -1,0 +1,70 @@
+:root {
+  --paper: #060606;
+  --ink: #f4f4f4;
+  --soft: #a6a6a6;
+  --line: #5c5c5c;
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 'Martian Mono Variable', ui-monospace, Menlo, monospace;
+  font-stretch: 75%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, p, fieldset { margin: 0; }
+input, textarea, button { font: inherit; font-stretch: inherit; color: inherit; border-radius: 0; }
+a { color: inherit; text-underline-offset: 0.3em; }
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.art { position: absolute; top: 0; left: 0; width: 100%; height: 100svh; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 46svh 1.25rem 1.5rem;
+}
+
+h1 { font-size: clamp(3.25rem, 17vw, 5rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.05em; }
+h1 span { display: block; width: fit-content; white-space: pre; }
+
+.letter { display: grid; gap: 1.25rem; max-width: 30rem; overflow-wrap: anywhere; }
+.message { white-space: pre-wrap; }
+.quiet { width: fit-content; color: var(--soft); font-size: 0.8125rem; padding-block: 0.6rem; }
+.quiet:hover { color: var(--ink); }
+.card > .quiet { margin-top: auto; }
+
+fieldset { display: flex; width: fit-content; padding: 0; border: 0; }
+fieldset label { cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: block; padding: 0.55rem 0.8rem; color: var(--soft); font-size: 0.875rem; }
+fieldset label:hover span { color: var(--ink); }
+fieldset input:checked + span { background: var(--ink); color: var(--paper); }
+fieldset input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.field { display: grid; grid-template-columns: 5.5rem 1fr; border-bottom: 1px solid var(--line); }
+.field:focus-within { border-color: var(--ink); }
+.field label { padding-block: 0.6rem; color: var(--soft); font-size: 0.8125rem; line-height: 1.97; }
+.field input, .field textarea { width: 100%; padding: 0.6rem 0; border: 0; background: none; outline: none; resize: none; }
+.field textarea { field-sizing: content; min-height: 5.8rem; }
+.field small { grid-column: 2; padding-bottom: 0.4rem; color: var(--soft); font-size: 0.75rem; }
+::placeholder { color: #858585; opacity: 1; }
+
+button { padding: 0.85rem 1.25rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; cursor: pointer; }
+button:hover { background: var(--paper); color: var(--ink); }
+
+.result { display: grid; gap: 0.5rem; font-size: 0.875rem; }
+.result input { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--soft); text-overflow: ellipsis; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 760px) {
+  .art { position: fixed; }
+  .card { justify-content: flex-end; padding: 3rem; }
+  .card > .quiet { margin-top: 0; }
+  h1 { font-size: clamp(5rem, 9vw, 9rem); }
+  .letter { width: 32vw; min-width: 21rem; }
+}

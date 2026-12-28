@@ -31,4 +31,5 @@ __pycache__/
 *.sqlite
 *.db
 .data/
+.taste-audit*/
 .claude/
