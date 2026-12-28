@@ -11,6 +11,9 @@ importers:
 
   .:
     dependencies:
+      ascii-magic-art:
+        specifier: 1.1.0
+        version: 1.1.0
       gsap:
         specifier: 3.15.0
         version: 3.15.0
@@ -689,6 +692,11 @@ packages:
     engines: {node: ^14.18.0 || >=16.0.0}
     peerDependencies:
       vite: 6.4.5
+
+  ascii-magic-art@1.1.0:
+    resolution: {integrity: sha512-KjDQGjUzsdHW0XgGRsysSpMczykX2PGpJY+onqQ8hJKWzDV9Z1MeS970rU4gJjp8WUYRT8DU/lkALRlEigkURA==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   baseline-browser-mapping@2.11.33:
     resolution: {integrity: sha512-yiVKDX+qCMRKBE084lXvq9EcwFUhKZ2nU8TK1EQQuOgPNR/lmbGxXOeDdlGUqC2Zz11Cs9rk1d/8NfgBmlkt0w==}
@@ -1453,6 +1461,8 @@ snapshots:
       vite: 6.4.5(jiti@2.7.0)(lightningcss@1.32.0)
     transitivePeerDependencies:
       - supports-color
+
+  ascii-magic-art@1.1.0: {}
 
   baseline-browser-mapping@2.11.33: {}
 

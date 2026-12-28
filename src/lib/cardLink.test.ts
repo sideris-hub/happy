@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeCard, encodeCard, LIMITS, seedOf, type Card } from './cardLink.ts';
+import { decodeCard, encodeCard, LIMITS, MAX_LINES, seedOf, type Card } from './cardLink.ts';
 import { createRandom } from './seed.ts';
 
 const birthday: Card = { kind: 'birthday', to: 'Аня', message: 'с днём рождения 🌸\nобнимаю', from: 'Софа' };
@@ -27,6 +27,14 @@ test('decoding trims fields to their limits', () => {
   assert.equal(card.message.length, LIMITS.message);
   assert.equal(card.from, '');
   assert.equal(decodeCard(long)?.kind, 'birthday');
+});
+
+test('a message keeps at most MAX_LINES lines, the rest joins the last one', () => {
+  const card = decodeCard(encodeCard({ ...birthday, message: 'ок\n'.repeat(90) + 'end' }));
+  assert.ok(card && card.kind === 'birthday');
+  const lines = card.message.split('\n');
+  assert.equal(lines.length, MAX_LINES);
+  assert.ok(lines.at(-1)!.endsWith('end'));
 });
 
 test('limits count characters, not UTF-16 units, so emoji are never split', () => {

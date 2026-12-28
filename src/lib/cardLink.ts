@@ -1,7 +1,8 @@
-export type CardKind = 'birthday' | 'date' | 'newyear';
+export type LegacyCardKind = 'birthday' | 'date' | 'newyear';
+export type CardKind = LegacyCardKind | 'love' | 'thanks' | 'justbecause';
 
 export interface GreetingCard {
-  kind: 'birthday' | 'newyear';
+  kind: 'birthday' | 'newyear' | 'love' | 'thanks' | 'justbecause';
   to: string;
   message: string;
   from: string;
@@ -32,17 +33,26 @@ type Field = keyof typeof LIMITS;
 const FIELDS: Record<CardKind, Field[]> = {
   birthday: ['to', 'message', 'from'],
   newyear: ['to', 'message', 'from'],
+  love: ['to', 'message', 'from'],
+  thanks: ['to', 'message', 'from'],
+  justbecause: ['to', 'message', 'from'],
   date: ['to', 'question', 'when', 'where', 'from'],
 };
 
 const SHORT: Record<Field, string> = { to: 't', message: 'm', from: 'f', question: 'q', when: 'w', where: 'p' };
-const KIND_CODE: Record<CardKind, string> = { birthday: 'b', date: 'd', newyear: 'n' };
+const KIND_CODE: Record<CardKind, string> = { birthday: 'b', date: 'd', newyear: 'n', love: 'l', thanks: 't', justbecause: 'j' };
 const VERSION = '1';
 
 const fieldOf = (card: Card, field: Field) => (card as Partial<Record<Field, string>>)[field] ?? '';
 
+// the default poem has 13 lines; more do not fit the text zone at a readable size, so the rest joins the last line
+export const MAX_LINES = 13;
+
 export function clampField(field: Field, value: string): string {
-  return Array.from(value.trim()).slice(0, LIMITS[field]).join('');
+  let text = value.replace(/\r\n?/g, '\n').trim();
+  const lines = text.split('\n');
+  if (field === 'message' && lines.length > MAX_LINES) text = [...lines.slice(0, MAX_LINES - 1), lines.slice(MAX_LINES - 1).join(' ')].join('\n');
+  return Array.from(text).slice(0, LIMITS[field]).join('');
 }
 
 export function encodeCard(card: Card): string {
@@ -56,7 +66,7 @@ export function encodeCard(card: Card): string {
 
 export function decodeCard(hash: string): Card | null {
   const raw = hash.startsWith('#') ? hash.slice(1) : hash;
-  const match = /^1([bdn])\.([A-Za-z0-9_-]+)$/.exec(raw);
+  const match = /^1([bdnltj])\.([A-Za-z0-9_-]+)$/.exec(raw);
   if (!match) return null;
   const kind = (Object.keys(KIND_CODE) as CardKind[]).find((k) => KIND_CODE[k] === match[1])!;
 
