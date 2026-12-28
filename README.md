@@ -1,5 +1,9 @@
 # happy
 
+[![The word happy next to large hearts made of ASCII characters](public/cover.png)](https://sideris-hub.github.io/happy/)
+
+**[Make a card →](https://sideris-hub.github.io/happy/)**
+
 Greeting cards made of moving ASCII characters. Pick an occasion, write a few words, copy the link. The text lives in the link itself, so there is no server and nothing is stored.
 
 ## Run locally
